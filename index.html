@@ -9,51 +9,68 @@
       --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #475569;
       --brand: #059669; --brand-dark: #047857; --brand-soft: #ecfdf5;
       --warn: #d97706; --warn-soft: #fffbeb; --danger: #dc2626; --danger-soft: #fef2f2;
-      --border: #e2e8f0;
+      --info: #0284c7; --info-soft: #f0f9ff; --border: #e2e8f0;
     }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
-    header { background: #064e3b; color: #fff; padding: 1.25rem 1rem; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1rem; }
+    header { background: linear-gradient(135deg, #064e3b, #047857); color: #fff; padding: 1.2rem 1rem; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 1rem; }
     .top-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
-    .badge-pill { background: rgba(255,255,255,0.14); padding: 0.3rem 0.7rem; border-radius: 999px; font-size: 0.8rem; }
-    nav.tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; }
-    .tab-btn { border: 1px solid var(--border); background: var(--card); color: var(--ink); padding: 0.6rem 1rem; border-radius: 0.5rem; cursor: pointer; font-weight: 600; font-size: 0.92rem; }
+    .badge-pill { background: rgba(255,255,255,0.16); padding: 0.32rem 0.75rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+    nav.tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.15rem 0; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; }
+    .tab-btn { border: 1px solid var(--border); background: var(--card); color: var(--ink); padding: 0.58rem 0.95rem; border-radius: 0.5rem; cursor: pointer; font-weight: 600; font-size: 0.9rem; }
     .tab-btn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 1.1rem; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 0.85rem; padding: 1.15rem; box-shadow: 0.02rem 0.1rem 0.35rem rgba(15,23,42,0.04); display: flex; flex-direction: column; justify-content: space-between; }
-    .pet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.4rem; }
-    .pet-title { font-size: 1.12rem; font-weight: 700; margin: 0; }
-    .risk-tag { font-size: 0.76rem; font-weight: 700; padding: 0.22rem 0.55rem; border-radius: 999px; white-space: nowrap; }
+    .ticker { background: #fff; border: 1px solid var(--border); border-radius: 0.65rem; padding: 0.55rem 0.9rem; margin-bottom: 1rem; font-size: 0.83rem; color: var(--muted); display: flex; align-items: center; gap: 0.6rem; overflow-x: auto; white-space: nowrap; }
+    .ticker-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); flex-shrink: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(335px, 1fr)); gap: 1.1rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 0.9rem; padding: 1.1rem; box-shadow: 0 2px 8px rgba(15,23,42,0.04); display: flex; flex-direction: column; justify-content: space-between; transition: box-shadow 0.25s, border-color 0.25s; }
+    .card-highlight { border: 2px solid var(--brand); box-shadow: 0 0 0 4px rgba(5,150,105,0.14); }
+    .portrait-wrap { position: relative; width: 100%; height: 148px; border-radius: 0.65rem; overflow: hidden; margin-bottom: 0.8rem; background: #f1f5f9; display: flex; align-items: center; justify-content: center; }
+    .portrait-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .new-pill { position: absolute; top: 8px; left: 8px; background: #059669; color: #fff; font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 999px; }
+    .species-pill { position: absolute; bottom: 8px; left: 8px; background: rgba(15,23,42,0.72); color: #fff; font-size: 0.73rem; font-weight: 600; padding: 0.18rem 0.55rem; border-radius: 999px; }
+    .pet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.3rem; }
+    .pet-title { font-size: 1.14rem; font-weight: 700; margin: 0; }
+    .risk-tag { font-size: 0.75rem; font-weight: 700; padding: 0.22rem 0.55rem; border-radius: 999px; white-space: nowrap; }
     .risk-high { background: var(--danger-soft); color: var(--danger); }
     .risk-med { background: var(--warn-soft); color: var(--warn); }
     .risk-low { background: var(--brand-soft); color: var(--brand-dark); }
-    .meta { font-size: 0.83rem; color: var(--muted); margin-bottom: 0.6rem; }
-    .story { font-size: 0.9rem; color: #1e293b; margin-bottom: 0.85rem; }
-    .gauge-box { background: #f1f5f9; border-radius: 0.65rem; padding: 0.8rem; margin-bottom: 0.85rem; }
+    .meta { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.55rem; }
+    .story { font-size: 0.89rem; color: #1e293b; margin: 0 0 0.8rem; }
+    .gauge-box { background: #f1f5f9; border-radius: 0.65rem; padding: 0.8rem; margin-bottom: 0.75rem; }
     .gauge-nums { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 700; margin-bottom: 0.4rem; }
     .bar-bg { width: 100%; height: 12px; background: #cbd5e1; border-radius: 999px; overflow: hidden; }
     .bar-fill { height: 100%; background: linear-gradient(90deg, #10b981, #059669); transition: width 0.45s ease; }
-    .milestones { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.65rem; }
-    .ms-btn { border: 1px solid #a7f3d0; background: var(--brand-soft); color: var(--brand-dark); font-size: 0.78rem; font-weight: 600; padding: 0.35rem 0.6rem; border-radius: 0.45rem; cursor: pointer; }
+    .milestones { display: flex; flex-wrap: wrap; gap: 0.38rem; margin-top: 0.62rem; }
+    .ms-btn { border: 1px solid #a7f3d0; background: var(--brand-soft); color: var(--brand-dark); font-size: 0.77rem; font-weight: 600; padding: 0.32rem 0.58rem; border-radius: 0.45rem; cursor: pointer; }
     .ms-btn:hover { background: #d1fae5; }
     .ms-done { background: #e2e8f0; border-color: #cbd5e1; color: #64748b; text-decoration: line-through; cursor: default; }
-    .custom-row { display: flex; gap: 0.45rem; margin-top: 0.55rem; }
-    input, select, textarea { width: 100%; padding: 0.52rem 0.65rem; border: 1px solid #cbd5e1; border-radius: 0.45rem; font-size: 0.9rem; font-family: inherit; }
+    .card-flash { background: var(--brand-soft); border: 1px solid #6ee7b7; color: #065f46; font-size: 0.79rem; font-weight: 600; padding: 0.42rem 0.6rem; border-radius: 0.45rem; margin-bottom: 0.6rem; }
+    .custom-row { display: flex; gap: 0.45rem; }
+    input, select, textarea { width: 100%; padding: 0.5rem 0.65rem; border: 1px solid #cbd5e1; border-radius: 0.45rem; font-size: 0.89rem; font-family: inherit; }
     .btn-primary { background: var(--brand); color: #fff; border: none; padding: 0.55rem 0.95rem; border-radius: 0.45rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
     .btn-primary:hover { background: var(--brand-dark); }
-    .btn-outline { background: #fff; color: var(--ink); border: 1px solid var(--border); padding: 0.45rem 0.75rem; border-radius: 0.45rem; font-size: 0.82rem; cursor: pointer; font-weight: 600; }
-    .notice { padding: 0.75rem 1rem; border-radius: 0.6rem; font-size: 0.86rem; margin-bottom: 1rem; border: 1px solid var(--border); background: #fff; }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-outline { background: #fff; color: var(--ink); border: 1px solid var(--border); padding: 0.44rem 0.75rem; border-radius: 0.45rem; font-size: 0.82rem; cursor: pointer; font-weight: 600; }
+    .btn-outline:hover { background: #f8fafc; }
+    .notice { padding: 0.75rem 0.95rem; border-radius: 0.6rem; font-size: 0.85rem; margin-bottom: 0.95rem; border: 1px solid var(--border); background: #fff; }
     .notice-warn { background: var(--warn-soft); border-color: #fde68a; color: #92400e; }
     .notice-err { background: var(--danger-soft); border-color: #fecaca; color: #991b1b; }
     .notice-ok { background: var(--brand-soft); border-color: #a7f3d0; color: #065f46; }
-    .two-col { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 1.2rem; }
-    @media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-    label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 0.22rem; }
-    .hidden { display: none; }
-    .receipt { border-left: 4px solid var(--brand); padding-left: 0.85rem; margin-top: 0.75rem; font-size: 0.85rem; }
-    footer { margin: 2.5rem 0 1.5rem; font-size: 0.8rem; color: var(--muted); text-align: center; }
+    .notice-info { background: var(--info-soft); border-color: #bae6fd; color: #075985; }
+    .two-col { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 1.2rem; }
+    @media (max-width: 840px) { .two-col { grid-template-columns: 1fr; } }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+    label { display: block; font-size: 0.79rem; font-weight: 600; color: var(--muted); margin-bottom: 0.2rem; }
+    .hidden { display: none !important; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: flex; align-items: center; justify-content: center; padding: 1rem; z-index: 50; }
+    .modal-box { background: #fff; border-radius: 0.9rem; max-width: 440px; width: 100%; padding: 1.25rem; box-shadow: 0 12px 32px rgba(15,23,42,0.22); }
+    .pay-rails { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.45rem; margin: 0.6rem 0 0.85rem; }
+    .rail-btn { border: 1px solid var(--border); background: #f8fafc; padding: 0.5rem 0.35rem; border-radius: 0.45rem; font-size: 0.78rem; font-weight: 600; cursor: pointer; text-align: center; }
+    .rail-btn.active { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-dark); }
+    .driver-row { display: flex; justify-content: space-between; font-size: 0.82rem; padding: 0.28rem 0; border-bottom: 1px dashed var(--border); }
+    code.snip { display: block; background: #0f172a; color: #e2e8f0; padding: 0.75rem; border-radius: 0.5rem; font-size: 0.78rem; overflow-x: auto; }
+    footer { margin: 2.4rem 0 1.5rem; font-size: 0.8rem; color: var(--muted); text-align: center; }
   </style>
 </head>
 <body>
@@ -61,7 +78,7 @@
     <div class="wrap top-row">
       <div>
         <h1 style="margin:0;font-size:1.4rem;">FurWard Triage 🐾</h1>
-        <div style="font-size:0.88rem;opacity:0.9;">Clinician-Designed ML Medical Crowdfunding for Malaysian Rescues</div>
+        <div style="font-size:0.88rem;opacity:0.92;">Clinician-Designed ML Medical Crowdfunding for Malaysian Rescues</div>
       </div>
       <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
         <span id="engineStatus" class="badge-pill">Loading 60.9 KB ML Bundle...</span>
@@ -73,24 +90,26 @@
   <main class="wrap">
     <nav class="tabs">
       <button class="tab-btn active" onclick="switchTab('board', this)">1. Live Animal Medical Gauges</button>
-      <button class="tab-btn" onclick="switchTab('pass', this)">2. Pet-Owner Wellness Pass (RM 10 Unlock)</button>
+      <button class="tab-btn" onclick="switchTab('pass', this)">2. Pet-Owner Wellness Pass (RM 10)</button>
       <button class="tab-btn" onclick="switchTab('sandbox', this)">3. Rescuer & Judge Live ML Triage</button>
+      <button class="tab-btn" onclick="switchTab('plugin', this)">4. PetFinder.my Plugin & Cost Margin</button>
     </nav>
 
     <div id="globalAlert" class="notice hidden"></div>
 
     <!-- TAB 1: GOFUNDME-STYLE ANIMAL BOARD -->
     <section id="tab-board">
+      <div class="ticker" id="donorTicker"></div>
       <div class="top-row" style="margin-bottom:0.9rem;">
-        <div style="font-size:0.9rem;color:var(--muted);">
-          <strong>Transparent Per-Animal Gauges:</strong> Pick an animal & medical milestone (SPCA Selangor fee benchmarks). Sandbox checkout — no real money charged.
+        <div style="font-size:0.88rem;color:var(--muted);">
+          <strong>Transparent Per-Animal Gauges:</strong> Pick an animal & clinical milestone (SPCA Selangor fee benchmarks). Surplus donations auto-route to the highest-risk rescue.
         </div>
-        <div style="display:flex;gap:0.45rem;align-items:center;">
+        <div style="display:flex;gap:0.45rem;align-items:center;flex-wrap:wrap;">
           <select id="sortMode" onchange="renderBoard()" style="width:auto;font-size:0.84rem;">
             <option value="ml">Sort: ML Overlooked Triage Priority (High Risk First)</option>
             <option value="young">Sort: Traditional Crowdfunding (Youngest First)</option>
           </select>
-          <button class="btn-outline" onclick="resetLedger()">Reset Demo Ledger</button>
+          <button class="btn-outline" onclick="resetLedger()">Reset Demo & Cooldown</button>
         </div>
       </div>
       <div id="receiptBanner" class="notice notice-ok hidden"></div>
@@ -102,12 +121,12 @@
       <div class="two-col">
         <div class="card">
           <div>
-            <h2 style="margin-top:0;font-size:1.18rem;">Preventive Pet Care Planner & Shelter Twin Match</h2>
-            <p style="font-size:0.88rem;color:var(--muted);">
-              Everyday pet owners check their pet's Malaysian preventive care roadmap for free, then unlock a downloadable <strong>12-Month .ics Calendar Reminder Pack</strong> with a simulated <strong>RM 10 (~$2.25)</strong> micro-donation routed directly to an overlooked Shelter Twin's live medical gauge.
+            <h2 style="margin-top:0;font-size:1.16rem;">Preventive Pet Care Planner & Shelter Twin Match</h2>
+            <p style="font-size:0.87rem;color:var(--muted);">
+              Everyday pet owners check their pet's Malaysian preventive care roadmap for free, then unlock a downloadable <strong>12-Month .ics Calendar Reminder Pack</strong> with a simulated <strong>RM 10 (~$2.25)</strong> micro-donation credited directly to an overlooked Shelter Twin's medical gauge.
             </p>
             <div class="form-grid">
-              <div><label>Your Pet's Name</label><input id="ownName" value="Simba" /></div>
+              <div><label>Your Pet's Name</label><input id="ownName" value="Simba" oninput="updateWellnessPreview()" /></div>
               <div>
                 <label>Species</label>
                 <select id="ownType" onchange="updateWellnessPreview()">
@@ -115,7 +134,7 @@
                   <option value="1">Dog</option>
                 </select>
               </div>
-              <div><label>Age (Months, 0–240)</label><input id="ownAge" type="number" min="0" max="240" value="14" onchange="updateWellnessPreview()" /></div>
+              <div><label>Age (Months, 0–240)</label><input id="ownAge" type="number" min="0" max="240" value="14" oninput="updateWellnessPreview()" /></div>
               <div>
                 <label>Core Vaccination</label>
                 <select id="ownVacc" onchange="updateWellnessPreview()">
@@ -126,8 +145,8 @@
               <div>
                 <label>Deworming Status</label>
                 <select id="ownDeworm" onchange="updateWellnessPreview()">
-                  <option value="2">Overdue (>3 Months)</option>
-                  <option value="1">Recent (<3 Months)</option>
+                  <option value="2">Overdue (&gt;3 Months)</option>
+                  <option value="1">Recent (&lt;3 Months)</option>
                 </select>
               </div>
               <div>
@@ -145,7 +164,6 @@
             </button>
           </div>
         </div>
-
         <div class="card" id="wellnessPreviewCard"></div>
       </div>
     </section>
@@ -153,7 +171,7 @@
     <!-- TAB 3: JUDGE & RESCUER LIVE ML SANDBOX -->
     <section id="tab-sandbox" class="hidden">
       <div class="notice">
-        <strong>Judge Fresh-Input Testbench:</strong> Runs the exact 200-tree <code>LightGBM</code> + 220-term <code>TF-IDF</code> NLP ensemble exported from our Kaggle Notebook (<code>Max Parity Diff = 0.000028</code>) entirely in client-side JavaScript, alongside our benchmarked Anti-Abuse & Bot Shield (<code>F1 = 0.909</code>).
+        <strong>Judge Fresh-Input Testbench:</strong> Runs the exact 200-tree <code>LightGBM</code> + 220-term <code>TF-IDF</code> NLP ensemble exported from our Kaggle Notebook (<code>Max Parity Diff = 0.000028</code>) entirely in client-side JavaScript, paired with our benchmarked Anti-Abuse & Bot Shield (<code>F1 = 0.909</code>).
         <div style="margin-top:0.55rem;display:flex;gap:0.45rem;flex-wrap:wrap;">
           <button class="btn-outline" onclick="loadPreset('injured')">Preset 1: Overlooked Injured Adult Dog</button>
           <button class="btn-outline" onclick="loadPreset('senior_cat')">Preset 2: Edge Case — 78m Senior Cat (n=65 Cohort)</button>
@@ -164,6 +182,7 @@
       <div class="two-col">
         <div class="card">
           <h3 style="margin-top:0;">Fresh Rescue Intake Form</h3>
+          <div id="speciesMismatchAlert" class="notice notice-warn hidden"></div>
           <div class="form-grid">
             <div><label>Animal Name</label><input id="inName" value="Boy" oninput="runSandbox()" /></div>
             <div>
@@ -211,16 +230,75 @@
             <div><label>Uploaded Photo Count (0–30)</label><input id="inPhotos" type="number" value="2" oninput="runSandbox()" /></div>
             <div><label>Adoption Rehoming Fee (RM)</label><input id="inFee" type="number" value="0" oninput="runSandbox()" /></div>
           </div>
-          <div style="margin-top:0.75rem;">
+          <div style="margin-top:0.7rem;">
+            <label>Optional Rescue Photo (Client-Side Preview — Never Uploaded to Any Server)</label>
+            <input type="file" id="inPhotoFile" accept="image/*" onchange="handlePhotoUpload(event)" />
+          </div>
+          <div style="margin-top:0.7rem;">
             <label>Rescue Story / Clinical Notes (Scored Live by TF-IDF NLP)</label>
             <textarea id="inDesc" rows="3" oninput="runSandbox()">Rescued by roadside in Selangor with limping hind leg wound. Friendly quiet adult mixed breed needing vaccination, spay surgery, and recovery foster support.</textarea>
           </div>
         </div>
-
         <div class="card" id="sandboxResult"></div>
       </div>
     </section>
+
+    <!-- TAB 4: PETFINDER.MY EMBEDDABLE WIDGET & UNIT ECONOMICS -->
+    <section id="tab-plugin" class="hidden">
+      <div class="two-col">
+        <div class="card">
+          <div>
+            <h3 style="margin-top:0;">Drop-In PetFinder.my Listing Widget Preview</h3>
+            <p style="font-size:0.86rem;color:var(--muted);">
+              FurWard Triage runs either as a standalone crowdfunding hub or as an embeddable 61 KB client-side widget inside any existing PetFinder.my pet profile page—requiring zero backend migration.
+            </p>
+            <div style="border:2px dashed #94a3b8;border-radius:0.75rem;padding:0.95rem;background:#f8fafc;margin-bottom:0.85rem;">
+              <div style="font-size:0.75rem;font-weight:700;color:#64748b;margin-bottom:0.35rem;">MOCK PETFINDER.MY PROFILE HOST PAGE</div>
+              <div id="widgetHostPreview"></div>
+            </div>
+            <label>3-Line Static Integration Snippet</label>
+            <code class="snip">&lt;div id="furward-widget" data-pet-type="1" data-age="42" data-health="2"&gt;&lt;/div&gt;
+&lt;script src="https://hasyirul.github.io/furward-triage/widget.js" async&gt;&lt;/script&gt;</code>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3 style="margin-top:0;">Operating Cost & Shelter Margin Simulator</h3>
+            <p style="font-size:0.86rem;color:var(--muted);">
+              Compare monthly hosting + inference costs against expected funds raised (Base Case: 6% Wellness Pass at RM 10 + 4% direct milestone giving at RM 35 avg; illustrative 2.2% Malaysian FPX/DuitNow gateway fee).
+            </p>
+            <label>Simulated Monthly Active Users (MAU): <strong id="mauLabel">1,000</strong></label>
+            <input type="range" id="mauSlider" min="1000" max="50000" step="1000" value="1000" oninput="updateEconSim()" />
+            <div id="econSimTable" style="margin-top:0.85rem;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- MALAYSIAN SANDBOX CHECKOUT MODAL -->
+  <div id="checkoutModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeModal()">
+    <div class="modal-box">
+      <div class="top-row" style="margin-bottom:0.4rem;">
+        <h3 style="margin:0;font-size:1.1rem;" id="modalTitle">Sandbox Medical Contribution</h3>
+        <button class="btn-outline" onclick="closeModal()">✕</button>
+      </div>
+      <div style="font-size:0.83rem;color:var(--muted);margin-bottom:0.7rem;" id="modalSub"></div>
+      <label>Simulated Malaysian Payment Rail (No Real Charge)</label>
+      <div class="pay-rails">
+        <button type="button" class="rail-btn active" onclick="selectRail(this, 'DuitNow QR')">DuitNow QR</button>
+        <button type="button" class="rail-btn" onclick="selectRail(this, 'FPX Banking')">FPX Banking</button>
+        <button type="button" class="rail-btn" onclick="selectRail(this, 'Card Sandbox')">Card Sandbox</button>
+      </div>
+      <div class="form-grid" style="margin-bottom:0.7rem;">
+        <div><label>Amount (RM)</label><input type="number" id="modalAmt" min="5" max="2000" oninput="refreshModalMath()" /></div>
+        <div><label>Supporter Name (Optional)</label><input type="text" id="modalDonor" placeholder="e.g. Aina (Selangor)" /></div>
+      </div>
+      <div id="modalMath" class="gauge-box" style="font-size:0.82rem;margin-bottom:0.85rem;"></div>
+      <button class="btn-primary" style="width:100%;padding:0.7rem;" onclick="confirmModalCheckout()">Confirm Simulated Contribution</button>
+    </div>
+  </div>
 
   <footer>
     Synthetic demo rescue profiles shown for privacy & Kaggle Rule 4(b) compliance · Open-Source MIT License · Built for PetFinder.my — AI Fur Good
@@ -229,29 +307,62 @@
   <script>
     let BUNDLE = null;
     let actionTimestamps = [];
-    const STORAGE_KEY = 'furward_demo_profiles_v2';
+    let uploadedPhotoData = null;
+    let uploadedPhotoNote = '';
+    let lastFundedPetId = null;
+    let lastFundedMsg = '';
+    let newlyPublishedId = null;
+    let modalState = { petId: null, itemLabel: '', rail: 'DuitNow QR' };
+    const STORAGE_KEY = 'furward_demo_profiles_v3';
 
     const SEED_PROFILES = [
-      { id: 'my-101', name: 'Kopi', type: 1, age_months: 42, breed_id: 307, state_id: 41326, gender: 1, maturity_size: 2, fur_length: 1, vaccinated: 2, dewormed: 1, sterilized: 2, health: 2, quantity: 1, fee_rm: 0, photo_amt: 2, video_amt: 0, color_count: 2, raised_rm: 95, donors: 4, location: 'Kajang, Selangor', description: 'Found limping near shop lots after minor road trauma. Gentle medium mixed dog needing wound care, core vaccine, and neutering so he does not stay overlooked past 100 days.' },
-      { id: 'my-102', name: 'Pak Cik Oyen', type: 2, age_months: 72, breed_id: 266, state_id: 41330, gender: 1, maturity_size: 2, fur_length: 1, vaccinated: 2, dewormed: 2, sterilized: 1, health: 2, quantity: 1, fee_rm: 0, photo_amt: 1, video_amt: 0, color_count: 2, raised_rm: 40, donors: 2, location: 'Johor Bahru, Johor', description: ' calm senior ginger domestic short hair surrendered when owner relocated. Needs dental wound care, parasite treatment, and annual booster vaccine.' },
-      { id: 'my-103', name: 'Tiger', type: 1, age_months: 30, breed_id: 307, state_id: 41326, gender: 1, maturity_size: 3, fur_length: 1, vaccinated: 2, dewormed: 2, sterilized: 2, health: 3, quantity: 1, fee_rm: 0, photo_amt: 3, video_amt: 0, color_count: 2, raised_rm: 260, donors: 7, location: 'Subang, Selangor', description: 'Rescued from drain with serious fracture injury requiring X-ray diagnostics, dressing changes, deworming, core vaccine, and shelter recovery housing.' },
-      { id: 'my-104', name: 'Mochi', type: 2, age_months: 2, breed_id: 266, state_id: 41401, gender: 2, maturity_size: 1, fur_length: 2, vaccinated: 2, dewormed: 1, sterilized: 2, health: 1, quantity: 1, fee_rm: 0, photo_amt: 6, video_amt: 1, color_count: 3, raised_rm: 110, donors: 6, location: 'Kuala Lumpur', description: 'Playful cuddly two month kitten rescued from car engine bay. Eating well, clear eyes, ready for first core kitten vaccination.' },
-      { id: 'my-105', name: 'Lola', type: 2, age_months: 19, breed_id: 265, state_id: 41327, gender: 2, maturity_size: 2, fur_length: 2, vaccinated: 2, dewormed: 2, sterilized: 2, health: 1, quantity: 1, fee_rm: 0, photo_amt: 2, video_amt: 0, color_count: 2, raised_rm: 55, donors: 3, location: 'George Town, Penang', description: 'Shy adult female cat rescued after stray colony feeder fell ill. Needs spay surgery to prevent pyometra and litter surges plus core vaccination.' },
-      { id: 'my-106', name: 'Biskut', type: 1, age_months: 8, breed_id: 307, state_id: 41325, gender: 2, maturity_size: 2, fur_length: 1, vaccinated: 1, dewormed: 1, sterilized: 2, health: 1, quantity: 1, fee_rm: 0, photo_amt: 4, video_amt: 0, color_count: 2, raised_rm: 145, donors: 5, location: 'Ipoh, Perak', description: 'Alert young female puppy already vaccinated and dewormed. Raising subsidised spay share and 30-day kibble buffer while awaiting adoption.' }
+      { id: 'my-101', name: 'Kopi', palette: ['#fef3c7', '#b45309'], type: 1, age_months: 42, breed_id: 307, state_id: 41326, gender: 1, maturity_size: 2, fur_length: 1, vaccinated: 2, dewormed: 1, sterilized: 2, health: 2, quantity: 1, fee_rm: 0, photo_amt: 2, video_amt: 0, color_count: 2, raised_rm: 95, donors: 4, location: 'Kajang, Selangor', description: 'Found limping near shop lots after minor road trauma. Gentle medium mixed dog needing wound care, core vaccine, and neutering so he does not stay overlooked past 100 days.' },
+      { id: 'my-102', name: 'Pak Cik Oyen', palette: ['#ffedd5', '#ea580c'], type: 2, age_months: 72, breed_id: 266, state_id: 41330, gender: 1, maturity_size: 2, fur_length: 1, vaccinated: 2, dewormed: 2, sterilized: 1, health: 2, quantity: 1, fee_rm: 0, photo_amt: 1, video_amt: 0, color_count: 2, raised_rm: 40, donors: 2, location: 'Johor Bahru, Johor', description: 'Calm senior ginger domestic short hair surrendered when owner relocated. Needs dental wound care, parasite treatment, and annual booster vaccine.' },
+      { id: 'my-103', name: 'Tiger', palette: ['#fee2e2', '#991b1b'], type: 1, age_months: 30, breed_id: 307, state_id: 41326, gender: 1, maturity_size: 3, fur_length: 1, vaccinated: 2, dewormed: 2, sterilized: 2, health: 3, quantity: 1, fee_rm: 0, photo_amt: 3, video_amt: 0, color_count: 2, raised_rm: 260, donors: 7, location: 'Subang, Selangor', description: 'Rescued from drain with serious fracture injury requiring X-ray diagnostics, dressing changes, deworming, core vaccine, and shelter recovery housing.' },
+      { id: 'my-104', name: 'Mochi', palette: ['#ecfdf5', '#047857'], type: 2, age_months: 2, breed_id: 266, state_id: 41401, gender: 2, maturity_size: 1, fur_length: 2, vaccinated: 2, dewormed: 1, sterilized: 2, health: 1, quantity: 1, fee_rm: 0, photo_amt: 6, video_amt: 1, color_count: 3, raised_rm: 110, donors: 6, location: 'Kuala Lumpur', description: 'Playful cuddly two month kitten rescued from car engine bay. Eating well, clear eyes, ready for first core kitten vaccination.' },
+      { id: 'my-105', name: 'Lola', palette: ['#e0e7ff', '#4338ca'], type: 2, age_months: 19, breed_id: 265, state_id: 41327, gender: 2, maturity_size: 2, fur_length: 2, vaccinated: 2, dewormed: 2, sterilized: 2, health: 1, quantity: 1, fee_rm: 0, photo_amt: 2, video_amt: 0, color_count: 2, raised_rm: 55, donors: 3, location: 'George Town, Penang', description: 'Shy adult female cat rescued after stray colony feeder fell ill. Needs spay surgery to prevent pyometra and litter surges plus core vaccination.' },
+      { id: 'my-106', name: 'Biskut', palette: ['#fef9c3', '#a16207'], type: 1, age_months: 8, breed_id: 307, state_id: 41325, gender: 2, maturity_size: 2, fur_length: 1, vaccinated: 1, dewormed: 1, sterilized: 2, health: 1, quantity: 1, fee_rm: 0, photo_amt: 4, video_amt: 0, color_count: 2, raised_rm: 145, donors: 5, location: 'Ipoh, Perak', description: 'Alert young female puppy already vaccinated and dewormed. Raising subsidised spay share and 30-day kibble buffer while awaiting adoption.' }
     ];
 
     let profiles = [];
+    let recentActivity = [
+      'Mei Ling (PJ) funded RM 50 Core Vaccine for Kopi via DuitNow QR',
+      'wellness-pass matched RM 10 to Pak Cik Oyen (72.4% overlooked risk)',
+      'Harith (Subang) funded RM 180 Subsidised Dog Spay/Neuter for Tiger'
+    ];
 
     function clamp(v, min, max) { return Math.min(max, Math.max(min, v)); }
     function esc(s) {
       return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
     }
 
-    function checkRateLimit() {
+    function renderAvatarSVG(p) {
+      if (p.photo_data) return `<img src="${p.photo_data}" alt="${esc(p.name)}" />`;
+      const [bg, fg] = p.palette || (Number(p.type) === 1 ? ['#fef3c7', '#b45309'] : ['#ffedd5', '#ea580c']);
+      const isDog = Number(p.type) === 1;
+      const medicalCross = Number(p.health) > 1
+        ? `<g transform="translate(248,18)"><rect width="34" height="34" rx="17" fill="#fff"/><path d="M14 8h6v6h6v6h-6v6h-6v-6H8v-6h6z" fill="#dc2626"/></g>`
+        : '';
+      const face = isDog
+        ? `<ellipse cx="150" cy="84" rx="42" ry="36" fill="${fg}" opacity="0.9"/><ellipse cx="110" cy="72" rx="14" ry="26" transform="rotate(18 110 72)" fill="${fg}"/><ellipse cx="190" cy="72" rx="14" ry="26" transform="rotate(-18 190 72)" fill="${fg}"/><circle cx="136" cy="78" r="4.5" fill="#fff"/><circle cx="164" cy="78" r="4.5" fill="#fff"/><ellipse cx="150" cy="92" rx="9" ry="6" fill="#1e293b"/>`
+        : `<polygon points="114,64 124,32 144,54" fill="${fg}"/><polygon points="186,64 176,32 156,54" fill="${fg}"/><ellipse cx="150" cy="84" rx="38" ry="33" fill="${fg}" opacity="0.92"/><circle cx="136" cy="79" r="4.5" fill="#fff"/><circle cx="164" cy="79" r="4.5" fill="#fff"/><polygon points="145,90 155,90 150,96" fill="#1e293b"/>`;
+      return `<svg viewBox="0 0 300 148" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="148" fill="${bg}"/>${face}${medicalCross}</svg>`;
+    }
+
+    function tryRecordCheckout() {
       const now = Date.now();
       actionTimestamps = actionTimestamps.filter(t => now - t < 60000);
+      if (actionTimestamps.length >= 6) {
+        const waitSec = Math.max(1, Math.ceil((60000 - (now - actionTimestamps[0])) / 1000));
+        const al = document.getElementById('globalAlert');
+        al.className = 'notice notice-err';
+        al.innerHTML = `<strong>Anti-Bot Velocity Shield Active:</strong> 6 checkouts recorded within 60 seconds. Wait ~${waitSec}s or click <strong>Reset Demo &amp; Cooldown</strong> on Tab 1.`;
+        al.classList.remove('hidden');
+        return false;
+      }
       actionTimestamps.push(now);
-      return actionTimestamps.length > 6;
+      document.getElementById('globalAlert').classList.add('hidden');
+      return true;
     }
 
     function scoreStoryNLP(text, nlp) {
@@ -282,7 +393,18 @@
       };
     }
 
-    function evaluateProfile(p) {
+    function predictTreesOnly(featMap) {
+      const row = BUNDLE.feature_names.map(fn => featMap[fn] ?? 0);
+      let raw = 0;
+      for (const tree of BUNDLE.trees) {
+        let cur = tree;
+        while (Array.isArray(cur)) cur = row[cur[0]] <= cur[1] ? cur[2] : cur[3];
+        raw += cur;
+      }
+      return 1 / (1 + Math.exp(-raw));
+    }
+
+    function evaluateProfile(p, includeAttribution = false) {
       const age = clamp(Number(p.age_months) || 0, 0, 240);
       const fee = clamp(Number(p.fee_rm) || 0, 0, 5000);
       const photos = clamp(Number(p.photo_amt) || 0, 0, 30);
@@ -290,7 +412,7 @@
       const words = desc ? desc.split(/\s+/) : [];
       const uniqueRatio = words.length ? (new Set(words.map(w => w.toLowerCase())).size / words.length) : 1;
 
-      if (!BUNDLE) return { prob: 0.28, nlpProb: 0.28, topTerms: [], milestones: [], goal_rm: 300, lowSample: false, abuseReasons: [] };
+      if (!BUNDLE) return { prob: 0.28, nlpProb: 0.28, topTerms: [], milestones: [], goal_rm: 300, lowSample: false, abuseReasons: [], drivers: [] };
 
       const nlp = scoreStoryNLP(desc, BUNDLE.nlp);
       const breedObj = BUNDLE.breeds.find(b => b.id === Number(p.breed_id));
@@ -327,14 +449,19 @@
         state_prior_risk: stateObj ? stateObj.risk : BUNDLE.global_prior
       };
 
-      const row = BUNDLE.feature_names.map(fn => featMap[fn] ?? 0);
-      let raw = 0;
-      for (const tree of BUNDLE.trees) {
-        let cur = tree;
-        while (Array.isArray(cur)) cur = row[cur[0]] <= cur[1] ? cur[2] : cur[3];
-        raw += cur;
+      const prob = predictTreesOnly(featMap);
+
+      let drivers = [];
+      if (includeAttribution) {
+        const youngRef = predictTreesOnly({ ...featMap, age_months: 2, log_age: Math.log1p(2) });
+        const photoRef = predictTreesOnly({ ...featMap, photo_amt: Math.max(photos, 6) });
+        const storyRef = predictTreesOnly({ ...featMap, story_nlp_risk: BUNDLE.global_prior });
+        drivers = [
+          { label: `Life-Stage & Age (${age}m vs 2m puppy/kitten ref)`, delta: prob - youngRef },
+          { label: `Photo Visibility (${photos} uploaded vs 6-photo benchmark)`, delta: prob - photoRef },
+          { label: 'Rescue Story Clinical NLP Signal', delta: prob - storyRef }
+        ];
       }
-      const prob = 1 / (1 + Math.exp(-raw));
 
       const bm = BUNDLE.spca_milestones_rm;
       const milestones = [];
@@ -354,44 +481,127 @@
       if (photos === 0 && uniqueRatio < 0.35) abuseReasons.push('Zero photos combined with repetitive copy-paste text pattern');
       if (words.length < 4) abuseReasons.push('Clinical/rescue description too short for verification (<4 words)');
 
-      return { prob, nlpProb: nlp.prob, topTerms: nlp.topTerms, milestones, goal_rm, lowSample, abuseReasons };
+      return { prob, nlpProb: nlp.prob, topTerms: nlp.topTerms, milestones, goal_rm, lowSample, abuseReasons, drivers };
     }
 
     function saveState() {
       try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(profiles)); } catch (_) {}
     }
 
-    function resetLedger() {
-      profiles = JSON.parse(JSON.stringify(SEED_PROFILES));
-      saveState();
-      document.getElementById('receiptBanner').classList.add('hidden');
-      renderBoard();
-      updateWellnessPreview();
+    function renderTicker() {
+      document.getElementById('donorTicker').innerHTML = `<span class="ticker-dot"></span><strong>Live Sandbox Ledger:</strong> ` +
+        recentActivity.slice(0, 3).map(x => `<span>${esc(x)}</span>`).join(' · ');
     }
 
-    function donate(petId, amountRm, itemLabel) {
-      const amt = clamp(Math.round(Number(amountRm) || 0), 5, 2000);
-      if (checkRateLimit()) {
-        const al = document.getElementById('globalAlert');
-        al.className = 'notice notice-err';
-        al.innerHTML = '<strong>Anti-Bot Velocity Shield Triggered:</strong> More than 6 checkout attempts detected within 60 seconds. Cooling down to protect sponsor & donor ledgers.';
-        al.classList.remove('hidden');
-        return;
-      }
-      document.getElementById('globalAlert').classList.add('hidden');
-      const pet = profiles.find(x => x.id === petId);
-      if (!pet) return;
-      pet.raised_rm += amt;
-      pet.donors += 1;
+    function resetLedger() {
+      profiles = JSON.parse(JSON.stringify(SEED_PROFILES));
+      actionTimestamps = [];
+      lastFundedPetId = null;
+      newlyPublishedId = null;
       saveState();
-
-      const gatewayFee = (amt * 0.022).toFixed(2);
-      const netRm = (amt - amt * 0.022).toFixed(2);
-      const banner = document.getElementById('receiptBanner');
-      banner.innerHTML = `<strong>Sandbox Care Receipt — ${esc(pet.name)} (${esc(itemLabel)}):</strong> Simulated <strong>RM ${amt}</strong> recorded! Payment gateway allowance (2.2%): RM ${gatewayFee} · AI & static hosting cost: <strong>RM 0.00</strong> · Net credited to shelter gauge: <strong>RM ${netRm} (97.8% margin)</strong>.`;
-      banner.classList.remove('hidden');
+      document.getElementById('globalAlert').classList.add('hidden');
+      document.getElementById('receiptBanner').classList.add('hidden');
+      renderTicker();
       renderBoard();
       updateWellnessPreview();
+      renderWidgetPreview();
+    }
+
+    function openCheckoutModal(petId, amountRm, itemLabel) {
+      const pet = profiles.find(x => x.id === petId);
+      if (!pet) return;
+      modalState = { petId, itemLabel, rail: 'DuitNow QR' };
+      document.getElementById('modalTitle').textContent = `Fund ${pet.name}`;
+      document.getElementById('modalSub').textContent = `Milestone: ${itemLabel} · Sandbox test (no real charge)`;
+      document.getElementById('modalAmt').value = clamp(Math.round(Number(amountRm) || 25), 5, 2000);
+      document.querySelectorAll('.rail-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+      refreshModalMath();
+      document.getElementById('checkoutModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('checkoutModal').classList.add('hidden');
+    }
+
+    function selectRail(btn, rail) {
+      modalState.rail = rail;
+      document.querySelectorAll('.rail-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      refreshModalMath();
+    }
+
+    function refreshModalMath() {
+      const amt = clamp(Math.round(Number(document.getElementById('modalAmt').value) || 0), 5, 2000);
+      const fee = (amt * 0.022).toFixed(2);
+      const net = (amt - amt * 0.022).toFixed(2);
+      document.getElementById('modalMath').innerHTML = `
+        <div style="display:flex;justify-content:space-between;"><span>Rail (${esc(modalState.rail)} · ~2.2% est. gateway):</span><span>-RM ${fee}</span></div>
+        <div style="display:flex;justify-content:space-between;"><span>Static Hosting &amp; Browser ML Inference:</span><strong>RM 0.00</strong></div>
+        <div style="display:flex;justify-content:space-between;margin-top:0.3rem;color:var(--brand-dark);font-weight:700;"><span>Net Credited to Shelter Care (97.8%):</span><span>RM ${net}</span></div>`;
+    }
+
+    function confirmModalCheckout() {
+      const amt = clamp(Math.round(Number(document.getElementById('modalAmt').value) || 25), 5, 2000);
+      const donor = (document.getElementById('modalDonor').value || 'Kind Supporter').trim();
+      closeModal();
+      processDonation(modalState.petId, amt, modalState.itemLabel, `${donor} via ${modalState.rail}`);
+    }
+
+    function processDonation(petId, amountRm, itemLabel, actorLabel = 'Sandbox Donor') {
+      const amt = clamp(Math.round(Number(amountRm) || 0), 5, 2000);
+      if (!tryRecordCheckout()) return false;
+
+      const pet = profiles.find(x => x.id === petId);
+      if (!pet) return false;
+      const ev = evaluateProfile(pet);
+      const remaining = Math.max(0, ev.goal_rm - pet.raised_rm);
+
+      let directRm = amt;
+      let spillRm = 0;
+      let spillTarget = null;
+
+      if (amt > remaining) {
+        directRm = remaining;
+        spillRm = amt - remaining;
+        const candidates = profiles
+          .filter(x => x.id !== pet.id)
+          .map(p => ({ p, ev: evaluateProfile(p) }))
+          .filter(x => x.p.raised_rm < x.ev.goal_rm)
+          .sort((a, b) => b.ev.prob - a.ev.prob);
+        if (candidates.length > 0 && spillRm > 0) {
+          spillTarget = candidates[0].p;
+          spillTarget.raised_rm = Math.min(candidates[0].ev.goal_rm, spillTarget.raised_rm + spillRm);
+          spillTarget.donors += 1;
+        } else {
+          directRm = amt;
+          spillRm = 0;
+        }
+      }
+
+      if (directRm > 0 || !spillTarget) {
+        pet.raised_rm += directRm;
+        pet.donors += 1;
+      }
+      saveState();
+
+      const netRm = (amt * 0.978).toFixed(2);
+      const spillNote = spillTarget
+        ? ` (${pet.name} reached full medical goal! Surplus <strong>RM ${spillRm}</strong> auto-routed to high-risk rescue <strong>${esc(spillTarget.name)}</strong>)`
+        : '';
+
+      lastFundedPetId = spillTarget && directRm === 0 ? spillTarget.id : pet.id;
+      lastFundedMsg = `✓ +RM ${amt} credited (${itemLabel})${spillTarget ? ` · RM ${spillRm} spillover -> ${spillTarget.name}` : ''}`;
+
+      recentActivity.unshift(`${actorLabel} funded RM ${amt} (${itemLabel}) for ${pet.name}`);
+      const banner = document.getElementById('receiptBanner');
+      banner.innerHTML = `<strong>Sandbox Care Receipt — ${esc(pet.name)}:</strong> Simulated <strong>RM ${amt}</strong> (${esc(itemLabel)}) processed! Hosting &amp; AI cost: <strong>RM 0.00</strong> · Net shelter margin: <strong>RM ${netRm} (97.8%)</strong>${spillNote}.`;
+      banner.classList.remove('hidden');
+
+      renderTicker();
+      renderBoard();
+      updateWellnessPreview();
+      renderWidgetPreview();
+      return true;
     }
 
     function renderBoard() {
@@ -407,6 +617,7 @@
         const riskCls = ev.prob >= 0.36 ? 'risk-high' : (ev.prob >= 0.24 ? 'risk-med' : 'risk-low');
         const riskLbl = ev.prob >= 0.36 ? `High Overlooked Risk: ${riskPct}%` : `>100d Stay Risk: ${riskPct}%`;
         const species = Number(p.type) === 1 ? 'Dog' : 'Cat';
+        const isNew = newlyPublishedId === p.id;
 
         let cum = 0;
         const msButtons = ev.milestones.map(m => {
@@ -414,25 +625,35 @@
           const funded = p.raised_rm >= cum;
           return funded
             ? `<span class="ms-btn ms-done">✓ ${esc(m.label)} (RM ${m.rm})</span>`
-            : `<button class="ms-btn" onclick="donate('${esc(p.id)}', ${m.rm}, '${esc(m.label)}')">+ ${esc(m.label)} · RM ${m.rm}</button>`;
+            : `<button class="ms-btn" onclick="openCheckoutModal('${esc(p.id)}', ${m.rm}, '${esc(m.label)}')">+ ${esc(m.label)} · RM ${m.rm}</button>`;
         }).join('');
 
         const lowBadge = ev.lowSample
           ? `<div style="font-size:0.75rem;color:#92400e;background:#fffbeb;padding:0.3rem 0.5rem;border-radius:0.4rem;margin-bottom:0.55rem;">⚕️ Clinical Subgroup Note: Senior Cat cohort (Train n=65) — shelter vet review paired with ML score.</div>`
           : '';
 
+        const flashHtml = lastFundedPetId === p.id
+          ? `<div class="card-flash">${esc(lastFundedMsg)}</div>`
+          : '';
+
         return `
-          <article class="card">
+          <article id="card-${esc(p.id)}" class="card ${isNew ? 'card-highlight' : ''}">
             <div>
+              <div class="portrait-wrap">
+                ${renderAvatarSVG(p)}
+                ${isNew ? '<span class="new-pill">NEW LIVE INTAKE</span>' : ''}
+                <span class="species-pill">${species} · ${p.age_months} mos</span>
+              </div>
               <div class="pet-head">
                 <h3 class="pet-title">${esc(p.name)}</h3>
                 <span class="risk-tag ${riskCls}">${riskLbl}</span>
               </div>
-              <div class="meta">${species} · ${p.age_months} mos · ${esc(p.location || 'Malaysia')} · ${p.donors} supporters</div>
+              <div class="meta">${esc(p.location || 'Malaysia')} · ${p.donors} supporters</div>
               ${lowBadge}
               <p class="story">${esc(p.description)}</p>
             </div>
             <div>
+              ${flashHtml}
               <div class="gauge-box">
                 <div class="gauge-nums">
                   <span>RM ${p.raised_rm} raised of RM ${ev.goal_rm}</span>
@@ -443,16 +664,15 @@
               </div>
               <div class="custom-row">
                 <input type="number" id="cust-${esc(p.id)}" min="5" max="2000" placeholder="Custom RM (e.g. 25)" />
-                <button class="btn-primary" onclick="donate('${esc(p.id)}', document.getElementById('cust-${esc(p.id)}').value || 25, 'Direct Medical Contribution')">Fund Animal</button>
+                <button class="btn-primary" onclick="openCheckoutModal('${esc(p.id)}', document.getElementById('cust-${esc(p.id)}').value || 25, 'Direct Medical Contribution')">Fund Animal</button>
               </div>
             </div>
           </article>`;
       }).join('');
     }
 
-    function findShelterTwin(type, age) {
-      const enriched = profiles.map(p => ({ p, ev: evaluateProfile(p) }))
-        .filter(x => x.p.raised_rm < x.ev.goal_rm);
+    function findShelterTwin(type) {
+      const enriched = profiles.map(p => ({ p, ev: evaluateProfile(p) })).filter(x => x.p.raised_rm < x.ev.goal_rm);
       const pool = enriched.length ? enriched : profiles.map(p => ({ p, ev: evaluateProfile(p) }));
       pool.sort((a, b) => {
         const sameA = Number(a.p.type) === Number(type) ? 0.15 : 0;
@@ -471,12 +691,12 @@
       const steril = Number(document.getElementById('ownSteril').value);
 
       const items = [];
-      items.push(vacc === 2 ? '<strong>Core Combo Vaccine:</strong> Schedule booster now (typical Malaysian private clinic RM 50–85; government DVS clinics provide subsidized/free rabies vaccination).' : '<strong>Core Combo Vaccine:</strong> Up to date — set annual booster reminder.');
-      items.push(deworm === 2 ? '<strong>Parasite & Deworming:</strong> Due immediately; repeat every 3 months in Malaysia\'s tropical climate.' : '<strong>Parasite & Deworming:</strong> Current — next dose in 90 days.');
-      if (steril === 2 && age >= 5) items.push('<strong>Spay / Neuter Consult:</strong> Recommended from 5–6 months to reduce mammary tumor and pyometra emergencies.');
-      if (age >= 84) items.push('<strong>Senior Wellness Screen:</strong> Twice-yearly renal & dental check advised for pets ≥7 years.');
+      items.push(vacc === 2 ? '<strong>Core Combo Vaccine:</strong> Schedule booster now (typical Malaysian private clinic RM 50–85; government DVS clinics offer subsidized/free rabies vaccination).' : '<strong>Core Combo Vaccine:</strong> Up to date — set annual booster reminder.');
+      items.push(deworm === 2 ? '<strong>Parasite &amp; Deworming:</strong> Due now; repeat every 3 months in Malaysia\'s tropical climate.' : '<strong>Parasite &amp; Deworming:</strong> Current — next dose in 90 days.');
+      if (steril === 2 && age >= 5) items.push('<strong>Spay / Neuter Consult:</strong> Recommended from 5–6 months to lower mammary tumor and pyometra emergencies.');
+      if (age >= 84) items.push('<strong>Senior Wellness Screen:</strong> Twice-yearly renal &amp; dental check advised for pets ≥7 years.');
 
-      const twin = findShelterTwin(type, age);
+      const twin = findShelterTwin(type);
       const pct = Math.min(100, Math.round((twin.p.raised_rm / Math.max(1, twin.ev.goal_rm)) * 100));
 
       document.getElementById('wellnessPreviewCard').innerHTML = `
@@ -484,9 +704,9 @@
           <h3 style="margin-top:0;">${esc(name)}'s Preventive Roadmap</h3>
           <ul style="padding-left:1.15rem;font-size:0.88rem;">${items.map(i => `<li style="margin-bottom:0.45rem;">${i}</li>`).join('')}</ul>
           <div class="gauge-box" style="margin-top:1rem;">
-            <div style="font-size:0.78rem;font-weight:700;color:var(--brand-dark);margin-bottom:0.25rem;">MATCHED HIGH-NEED SHELTER TWIN</div>
+            <div style="font-size:0.77rem;font-weight:700;color:var(--brand-dark);margin-bottom:0.25rem;">MATCHED HIGH-NEED SHELTER TWIN</div>
             <div class="gauge-nums">
-              <span>${esc(twin.p.name)} (${(twin.ev.prob * 100).toFixed(1)}% >100d risk)</span>
+              <span>${esc(twin.p.name)} (${(twin.ev.prob * 100).toFixed(1)}% &gt;100d risk)</span>
               <span>RM ${twin.p.raised_rm} / RM ${twin.ev.goal_rm}</span>
             </div>
             <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
@@ -496,10 +716,11 @@
     }
 
     function unlockCalendarPass() {
-      const name = (document.getElementById('ownName').value || 'MyPet').replace(/[^a-zA-Z0-9 ]/g, '');
+      const name = (document.getElementById('ownName').value || 'MyPet').replace(/[^a-zA-Z0-9 ]/g, '') || 'MyPet';
       const type = Number(document.getElementById('ownType').value);
-      const age = clamp(Number(document.getElementById('ownAge').value) || 12, 0, 240);
-      const twin = findShelterTwin(type, age);
+      const twin = findShelterTwin(type);
+
+      if (!processDonation(twin.p.id, 10, 'Wellness Pass Shelter-Twin Match', `${name}'s Owner (Wellness Pass)`)) return;
 
       const now = new Date();
       const fmt = d => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
@@ -521,8 +742,35 @@
       a.download = `${name.toLowerCase().replace(/\s+/g, '_')}_vet_schedule.ics`;
       a.click();
 
-      donate(twin.p.id, 10, 'Wellness Pass Shelter-Twin Match');
       switchTab('board', document.querySelectorAll('.tab-btn')[0]);
+    }
+
+    function handlePhotoUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) { uploadedPhotoData = null; uploadedPhotoNote = ''; runSandbox(); return; }
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const w = 240, h = Math.max(120, Math.round((img.height / Math.max(1, img.width)) * 240));
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const data = ctx.getImageData(0, 0, w, h).data;
+          let sumLum = 0;
+          for (let i = 0; i < data.length; i += 4) sumLum += 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+          const avgLum = Math.round(sumLum / (w * h));
+          uploadedPhotoData = canvas.toDataURL('image/jpeg', 0.82);
+          uploadedPhotoNote = avgLum < 65
+            ? `Low exposure detected (brightness ${avgLum}/255) — brighter natural light helps adopters see eye contact.`
+            : `Photo ready (${img.width}x${img.height}px, brightness ${avgLum}/255) — attached in-browser ($0 upload cost).`;
+          if (Number(document.getElementById('inPhotos').value) < 1) document.getElementById('inPhotos').value = 1;
+          runSandbox();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
     }
 
     function populateBreeds() {
@@ -537,6 +785,12 @@
       if (!BUNDLE) return;
       const sel = document.getElementById('inState');
       sel.innerHTML = BUNDLE.states.map(s => `<option value="${s.id}" ${s.name === 'Selangor' ? 'selected' : ''}>${esc(s.name)}</option>`).join('');
+    }
+
+    function quickSwitchSpecies(targetType) {
+      document.getElementById('inType').value = String(targetType);
+      populateBreeds();
+      runSandbox();
     }
 
     function readSandboxProfile() {
@@ -564,21 +818,40 @@
         raised_rm: 0,
         donors: 0,
         location: stateTxt,
+        photo_data: uploadedPhotoData,
         description: document.getElementById('inDesc').value
       };
     }
 
     function runSandbox() {
       const p = readSandboxProfile();
-      const ev = evaluateProfile(p);
+      const combinedTxt = `${p.name} ${p.description}`.toLowerCase();
+      const mismatchBox = document.getElementById('speciesMismatchAlert');
+      if (p.type === 1 && (\b(cat|cats|kitten|kittens|feline|oyen)\b.test(combinedTxt) || /senior\s+ca\b/.test(combinedTxt))) {
+        mismatchBox.innerHTML = `<strong>Clinical Intake Check:</strong> Name/notes appear to reference a <strong>Cat</strong> while Species is set to <strong>Dog</strong>. <button class="btn-outline" style="margin-left:0.4rem;" onclick="quickSwitchSpecies(2)">Switch to Cat</button>`;
+        mismatchBox.classList.remove('hidden');
+      } else if (p.type === 2 && /\b(dog|dogs|puppy|puppies|canine)\b/.test(combinedTxt)) {
+        mismatchBox.innerHTML = `<strong>Clinical Intake Check:</strong> Name/notes appear to reference a <strong>Dog</strong> while Species is set to <strong>Cat</strong>. <button class="btn-outline" style="margin-left:0.4rem;" onclick="quickSwitchSpecies(1)">Switch to Dog</button>`;
+        mismatchBox.classList.remove('hidden');
+      } else {
+        mismatchBox.classList.add('hidden');
+      }
+
+      const ev = evaluateProfile(p, true);
       const blocked = ev.abuseReasons.length > 0;
+
+      const driverHtml = ev.drivers.map(d => {
+        const pp = (d.delta * 100).toFixed(1);
+        const sign = d.delta >= 0 ? `+${pp}%` : `${pp}%`;
+        return `<div class="driver-row"><span>${esc(d.label)}</span><strong style="color:${d.delta > 0.02 ? 'var(--danger)' : 'var(--brand-dark)'}">${sign}</strong></div>`;
+      }).join('');
 
       document.getElementById('sandboxResult').innerHTML = `
         <div>
           <h3 style="margin-top:0;">Live Browser ML Triage Output</h3>
           <div class="gauge-box">
             <div class="gauge-nums">
-              <span>Predicted >100-Day Unadopted Risk</span>
+              <span>Predicted &gt;100-Day Unadopted Risk</span>
               <span style="font-size:1.25rem;color:${ev.prob >= 0.36 ? 'var(--danger)' : 'var(--brand-dark)'};">${(ev.prob * 100).toFixed(1)}%</span>
             </div>
             <div class="bar-bg"><div class="bar-fill" style="width:${Math.round(ev.prob * 100)}%;background:${ev.prob >= 0.36 ? '#dc2626' : '#059669'};"></div></div>
@@ -588,11 +861,15 @@
             </div>
           </div>
 
+          ${driverHtml ? `<div style="margin-bottom:0.8rem;"><div style="font-size:0.78rem;font-weight:700;color:var(--muted);margin-bottom:0.2rem;">PROGNOSTIC RISK DRIVER ATTRIBUTION (200 TREES)</div>${driverHtml}</div>` : ''}
+
+          ${uploadedPhotoNote ? `<div class="notice notice-info">${esc(uploadedPhotoNote)}</div>` : ''}
+
           ${ev.lowSample ? `<div class="notice notice-warn"><strong>Clinical Calibration Safeguard:</strong> Senior Cat cohort (age ≥61m) had only <code>n=65</code> records in training data (Subgroup AUC 0.511). Flagged for manual shelter coordinator review alongside ML triage.</div>` : ''}
 
           <div class="notice ${blocked ? 'notice-err' : 'notice-ok'}">
-            <strong>Anti-Abuse & Anomaly Shield: ${blocked ? 'HOLD FOR VERIFICATION' : 'PASSED'}</strong>
-            ${blocked ? `<ul style="margin:0.35rem 0 0;padding-left:1.1rem;">${ev.abuseReasons.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : '<div>Fee within 99th-percentile clinical bounds & description lexical diversity verified.</div>'}
+            <strong>Anti-Abuse &amp; Anomaly Shield: ${blocked ? 'HOLD FOR VERIFICATION' : 'PASSED'}</strong>
+            ${blocked ? `<ul style="margin:0.35rem 0 0;padding-left:1.1rem;">${ev.abuseReasons.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : '<div>Fee within 99th-percentile clinical bounds &amp; description lexical diversity verified.</div>'}
           </div>
 
           <div style="font-size:0.86rem;margin-bottom:0.85rem;">
@@ -602,7 +879,7 @@
             </ul>
           </div>
         </div>
-        <button class="btn-primary" style="width:100%;" ${blocked ? 'disabled style="width:100%;opacity:0.45;cursor:not-allowed;"' : ''} onclick="publishSandboxAnimal()">
+        <button class="btn-primary" style="width:100%;" ${blocked ? 'disabled' : ''} onclick="publishSandboxAnimal()">
           ${blocked ? 'Blocked by Anti-Abuse Shield' : 'Publish Fresh Animal to Live GoFundMe Board →'}
         </button>`;
     }
@@ -611,13 +888,20 @@
       const p = readSandboxProfile();
       const ev = evaluateProfile(p);
       if (ev.abuseReasons.length > 0) return;
+      newlyPublishedId = p.id;
       profiles.unshift(p);
       saveState();
+      document.getElementById('sortMode').value = 'ml';
       renderBoard();
       switchTab('board', document.querySelectorAll('.tab-btn')[0]);
+      setTimeout(() => {
+        const el = document.getElementById('card-' + p.id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 80);
     }
 
     function loadPreset(kind) {
+      uploadedPhotoData = null; uploadedPhotoNote = '';
       if (kind === 'injured') {
         document.getElementById('inName').value = 'Batu';
         document.getElementById('inType').value = '1'; populateBreeds();
@@ -650,8 +934,47 @@
       runSandbox();
     }
 
+    function renderWidgetPreview() {
+      const pet = profiles[0] || SEED_PROFILES[0];
+      const ev = evaluateProfile(pet);
+      const pct = Math.min(100, Math.round((pet.raised_rm / Math.max(1, ev.goal_rm)) * 100));
+      document.getElementById('widgetHostPreview').innerHTML = `
+        <div style="background:#fff;border:1px solid var(--border);border-radius:0.65rem;padding:0.85rem;">
+          <div class="top-row" style="margin-bottom:0.35rem;">
+            <strong>PetFinder.my Listing: ${esc(pet.name)} (${esc(pet.location)})</strong>
+            <span class="risk-tag risk-high">ML Priority: ${(ev.prob * 100).toFixed(1)}%</span>
+          </div>
+          <div class="gauge-nums"><span>Medical Care Funded: RM ${pet.raised_rm} / RM ${ev.goal_rm}</span><span>${pct}%</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+          <div style="margin-top:0.55rem;display:flex;gap:0.4rem;flex-wrap:wrap;">
+            <button class="ms-btn" onclick="openCheckoutModal('${esc(pet.id)}', 50, 'Embedded Widget Vaccine')">+ Fund RM 50 Vaccine</button>
+            <span style="font-size:0.76rem;color:var(--muted);align-self:center;">Powered by FurWard 61 KB Browser ML</span>
+          </div>
+        </div>`;
+    }
+
+    function updateEconSim() {
+      const mau = Number(document.getElementById('mauSlider').value || 1000);
+      document.getElementById('mauLabel').textContent = mau.toLocaleString();
+      const grossRm = mau * (0.06 * 10 + 0.04 * 35);
+      const gatewayRm = grossRm * 0.022;
+      const furwardNet = grossRm - gatewayRm;
+      const llmApiCostRm = (mau / 1000) * 185; // Illustrative multi-step cloud vision/LLM wrapper + server DB cost in RM
+      const llmNet = grossRm - gatewayRm - llmApiCostRm;
+
+      document.getElementById('econSimTable').innerHTML = `
+        <div class="gauge-box">
+          <div class="driver-row"><span>Expected Gross Raised (Base Case)</span><strong>RM ${grossRm.toLocaleString()} (~$${Math.round(grossRm / 4.45).toLocaleString()})</strong></div>
+          <div class="driver-row"><span>Payment Gateway Allowance (~2.2%)</span><span>-RM ${Math.round(gatewayRm).toLocaleString()}</span></div>
+          <div class="driver-row"><span><strong>FurWard Static + Browser ML Cost</strong></span><strong style="color:var(--brand-dark)">RM 0 / mo</strong></div>
+          <div class="driver-row"><span><strong>FurWard Net to Shelters (97.8% Margin)</strong></span><strong style="color:var(--brand-dark)">RM ${Math.round(furwardNet).toLocaleString()}</strong></div>
+          <div class="driver-row" style="margin-top:0.35rem;"><span>Typical Cloud LLM/Vision Wrapper Cost (est.)</span><span style="color:var(--danger)">-RM ${Math.round(llmApiCostRm).toLocaleString()} / mo</span></div>
+          <div class="driver-row"><span>Cloud Wrapper Net Margin</span><span>${((llmNet / grossRm) * 100).toFixed(1)}% (RM ${Math.round(llmNet).toLocaleString()})</span></div>
+        </div>`;
+    }
+
     function switchTab(id, btn) {
-      ['board', 'pass', 'sandbox'].forEach(t => document.getElementById('tab-' + t).classList.toggle('hidden', t !== id));
+      ['board', 'pass', 'sandbox', 'plugin'].forEach(t => document.getElementById('tab-' + t).classList.toggle('hidden', t !== id));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
     }
@@ -672,14 +995,13 @@
         populateStates();
       } catch (e) {
         document.getElementById('engineStatus').textContent = 'Waiting for furward_model_bundle.json';
-        const al = document.getElementById('globalAlert');
-        al.className = 'notice notice-warn';
-        al.innerHTML = '<strong>Setup Check:</strong> Upload <code>furward_model_bundle.json</code> into the same GitHub repository folder as <code>index.html</code> so live browser LightGBM scoring activates.';
-        al.classList.remove('hidden');
       }
+      renderTicker();
       renderBoard();
       updateWellnessPreview();
       runSandbox();
+      renderWidgetPreview();
+      updateEconSim();
     }
 
     init();
