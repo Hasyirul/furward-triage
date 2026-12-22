@@ -91,8 +91,8 @@
     <nav class="tabs">
       <button class="tab-btn active" onclick="switchTab('board', this)">1. Live Animal Medical Gauges</button>
       <button class="tab-btn" onclick="switchTab('pass', this)">2. Pet-Owner Wellness Pass (RM 10)</button>
-      <button class="tab-btn" onclick="switchTab('sandbox', this)">3. Rescuer & Judge Live ML Triage</button>
-      <button class="tab-btn" onclick="switchTab('plugin', this)">4. PetFinder.my Plugin & Cost Margin</button>
+      <button class="tab-btn" onclick="switchTab('sandbox', this)">3. Rescuer &amp; Judge Live ML Triage</button>
+      <button class="tab-btn" onclick="switchTab('plugin', this)">4. PetFinder.my Plugin &amp; Cost Margin</button>
     </nav>
 
     <div id="globalAlert" class="notice hidden"></div>
@@ -102,14 +102,14 @@
       <div class="ticker" id="donorTicker"></div>
       <div class="top-row" style="margin-bottom:0.9rem;">
         <div style="font-size:0.88rem;color:var(--muted);">
-          <strong>Transparent Per-Animal Gauges:</strong> Pick an animal & clinical milestone (SPCA Selangor fee benchmarks). Surplus donations auto-route to the highest-risk rescue.
+          <strong>Transparent Per-Animal Gauges:</strong> Pick an animal &amp; clinical milestone (SPCA Selangor fee benchmarks). Surplus donations auto-route to the highest-risk rescue.
         </div>
         <div style="display:flex;gap:0.45rem;align-items:center;flex-wrap:wrap;">
           <select id="sortMode" onchange="renderBoard()" style="width:auto;font-size:0.84rem;">
             <option value="ml">Sort: ML Overlooked Triage Priority (High Risk First)</option>
             <option value="young">Sort: Traditional Crowdfunding (Youngest First)</option>
           </select>
-          <button class="btn-outline" onclick="resetLedger()">Reset Demo & Cooldown</button>
+          <button class="btn-outline" onclick="resetLedger()">Reset Demo &amp; Cooldown</button>
         </div>
       </div>
       <div id="receiptBanner" class="notice notice-ok hidden"></div>
@@ -121,7 +121,7 @@
       <div class="two-col">
         <div class="card">
           <div>
-            <h2 style="margin-top:0;font-size:1.16rem;">Preventive Pet Care Planner & Shelter Twin Match</h2>
+            <h2 style="margin-top:0;font-size:1.16rem;">Preventive Pet Care Planner &amp; Shelter Twin Match</h2>
             <p style="font-size:0.87rem;color:var(--muted);">
               Everyday pet owners check their pet's Malaysian preventive care roadmap for free, then unlock a downloadable <strong>12-Month .ics Calendar Reminder Pack</strong> with a simulated <strong>RM 10 (~$2.25)</strong> micro-donation credited directly to an overlooked Shelter Twin's medical gauge.
             </p>
@@ -171,7 +171,7 @@
     <!-- TAB 3: JUDGE & RESCUER LIVE ML SANDBOX -->
     <section id="tab-sandbox" class="hidden">
       <div class="notice">
-        <strong>Judge Fresh-Input Testbench:</strong> Runs the exact 200-tree <code>LightGBM</code> + 220-term <code>TF-IDF</code> NLP ensemble exported from our Kaggle Notebook (<code>Max Parity Diff = 0.000028</code>) entirely in client-side JavaScript, paired with our benchmarked Anti-Abuse & Bot Shield (<code>F1 = 0.909</code>).
+        <strong>Judge Fresh-Input Testbench:</strong> Runs the exact 200-tree <code>LightGBM</code> + 220-term <code>TF-IDF</code> NLP ensemble exported from our Kaggle Notebook (<code>Max Parity Diff = 0.000028</code>) entirely in client-side JavaScript, paired with our benchmarked Anti-Abuse &amp; Bot Shield (<code>F1 = 0.909</code>).
         <div style="margin-top:0.55rem;display:flex;gap:0.45rem;flex-wrap:wrap;">
           <button class="btn-outline" onclick="loadPreset('injured')">Preset 1: Overlooked Injured Adult Dog</button>
           <button class="btn-outline" onclick="loadPreset('senior_cat')">Preset 2: Edge Case — 78m Senior Cat (n=65 Cohort)</button>
@@ -264,7 +264,7 @@
 
         <div class="card">
           <div>
-            <h3 style="margin-top:0;">Operating Cost & Shelter Margin Simulator</h3>
+            <h3 style="margin-top:0;">Operating Cost &amp; Shelter Margin Simulator</h3>
             <p style="font-size:0.86rem;color:var(--muted);">
               Compare monthly hosting + inference costs against expected funds raised (Base Case: 6% Wellness Pass at RM 10 + 4% direct milestone giving at RM 35 avg; illustrative 2.2% Malaysian FPX/DuitNow gateway fee).
             </p>
@@ -301,7 +301,7 @@
   </div>
 
   <footer>
-    Synthetic demo rescue profiles shown for privacy & Kaggle Rule 4(b) compliance · Open-Source MIT License · Built for PetFinder.my — AI Fur Good
+    Synthetic demo rescue profiles shown for privacy &amp; Kaggle Rule 4(b) compliance · Open-Source MIT License · Built for PetFinder.my — AI Fur Good
   </footer>
 
   <script>
@@ -327,7 +327,7 @@
     let profiles = [];
     let recentActivity = [
       'Mei Ling (PJ) funded RM 50 Core Vaccine for Kopi via DuitNow QR',
-      'wellness-pass matched RM 10 to Pak Cik Oyen (72.4% overlooked risk)',
+      'Wellness Pass matched RM 10 to Pak Cik Oyen (72.4% overlooked risk)',
       'Harith (Subang) funded RM 180 Subsidised Dog Spay/Neuter for Tiger'
     ];
 
@@ -586,7 +586,7 @@
 
       const netRm = (amt * 0.978).toFixed(2);
       const spillNote = spillTarget
-        ? ` (${pet.name} reached full medical goal! Surplus <strong>RM ${spillRm}</strong> auto-routed to high-risk rescue <strong>${esc(spillTarget.name)}</strong>)`
+        ? ` (${esc(pet.name)} reached full medical goal! Surplus <strong>RM ${spillRm}</strong> auto-routed to high-risk rescue <strong>${esc(spillTarget.name)}</strong>)`
         : '';
 
       lastFundedPetId = spillTarget && directRm === 0 ? spillTarget.id : pet.id;
@@ -827,10 +827,14 @@
       const p = readSandboxProfile();
       const combinedTxt = `${p.name} ${p.description}`.toLowerCase();
       const mismatchBox = document.getElementById('speciesMismatchAlert');
-      if (p.type === 1 && (\b(cat|cats|kitten|kittens|feline|oyen)\b.test(combinedTxt) || /senior\s+ca\b/.test(combinedTxt))) {
+      const catRegex = /\b(cat|cats|kitten|kittens|feline|oyen)\b/;
+      const seniorCaRegex = /senior\s+ca\b/;
+      const dogRegex = /\b(dog|dogs|puppy|puppies|canine)\b/;
+
+      if (p.type === 1 && (catRegex.test(combinedTxt) || seniorCaRegex.test(combinedTxt))) {
         mismatchBox.innerHTML = `<strong>Clinical Intake Check:</strong> Name/notes appear to reference a <strong>Cat</strong> while Species is set to <strong>Dog</strong>. <button class="btn-outline" style="margin-left:0.4rem;" onclick="quickSwitchSpecies(2)">Switch to Cat</button>`;
         mismatchBox.classList.remove('hidden');
-      } else if (p.type === 2 && /\b(dog|dogs|puppy|puppies|canine)\b/.test(combinedTxt)) {
+      } else if (p.type === 2 && dogRegex.test(combinedTxt)) {
         mismatchBox.innerHTML = `<strong>Clinical Intake Check:</strong> Name/notes appear to reference a <strong>Dog</strong> while Species is set to <strong>Cat</strong>. <button class="btn-outline" style="margin-left:0.4rem;" onclick="quickSwitchSpecies(1)">Switch to Dog</button>`;
         mismatchBox.classList.remove('hidden');
       } else {
@@ -959,7 +963,7 @@
       const grossRm = mau * (0.06 * 10 + 0.04 * 35);
       const gatewayRm = grossRm * 0.022;
       const furwardNet = grossRm - gatewayRm;
-      const llmApiCostRm = (mau / 1000) * 185; // Illustrative multi-step cloud vision/LLM wrapper + server DB cost in RM
+      const llmApiCostRm = (mau / 1000) * 185;
       const llmNet = grossRm - gatewayRm - llmApiCostRm;
 
       document.getElementById('econSimTable').innerHTML = `
@@ -995,6 +999,10 @@
         populateStates();
       } catch (e) {
         document.getElementById('engineStatus').textContent = 'Waiting for furward_model_bundle.json';
+        const al = document.getElementById('globalAlert');
+        al.className = 'notice notice-warn';
+        al.innerHTML = '<strong>Setup Check:</strong> Confirm <code>furward_model_bundle.json</code> sits in the same GitHub folder as <code>index.html</code>.';
+        al.classList.remove('hidden');
       }
       renderTicker();
       renderBoard();
